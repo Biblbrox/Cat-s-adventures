@@ -7,11 +7,12 @@ class_name ParallaxBackprop
 		theme = value
 		if is_node_ready():
 			_apply_theme()
+@export var weather_scroll: float = 0.0
+
 
 @onready var background: Parallax2D = $Background
 @onready var weather: Parallax2D = $Weather
 @onready var landscape: Parallax2D = $Landscape
-
 
 
 func _ready() -> void:
@@ -30,6 +31,7 @@ func _apply_theme() -> void:
 
 	_set_layer(background, theme.background, theme.background_scale, spawn_origin)
 	var weather_offset = spawn_origin + Vector2(0, 200)
+	weather.autoscroll.x = weather_scroll
 	_set_layer(weather, theme.weather, theme.weather_scale, weather_offset)
 	
 	_set_layer(landscape, theme.landscape, theme.landscape_scale, spawn_origin)

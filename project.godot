@@ -29,7 +29,8 @@ Dialogic="*uid://ds2q0uclmolvu"
 
 directories/dch_directory={
 "Cat": "res://dialogs/characters/Cat.dch",
-"Dog": "res://dialogs/characters/Dog.dch"
+"Dog": "res://dialogs/characters/Dog.dch",
+"Evil": "res://dialogs/characters/Evil.dch"
 }
 directories/dtl_directory={
 "dog_first_meet": "res://dialogs/characters/dog_first_meet.dtl",
@@ -83,7 +84,7 @@ window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogic/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/weather2d/plugin.cfg")
 
 [file_customization]
 

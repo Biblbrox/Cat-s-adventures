@@ -1,8 +1,6 @@
 extends Node
 
-# Character list. They can be either player or a mob in the current scene
-# For example, if the dog is a player now, it should be spawned by register_player. 
-# Otherwise, with spawn_character
+# Character list. They can be either player or a mob in the current scene.
 const CHARACTERS := {
 	&"dog": preload("res://data/characters/dog.tres"),
 	&"cat": preload("res://data/characters/cat.tres"),
