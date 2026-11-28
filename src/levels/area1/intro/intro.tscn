@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://kmcu3uy41bm3" path="res://src/background/parallax_scrolling_scene.tscn" id="8_fsqgv"]
 [ext_resource type="Texture2D" uid="uid://bf5dkix1vviy7" path="res://art/tiles/Backgrounds/SunnyBackground.png" id="9_s2xch"]
 [ext_resource type="Script" uid="uid://numoyhkkcqov" path="res://src/background/parallax_theme.gd" id="10_hy4q3"]
+[ext_resource type="Texture2D" uid="uid://bb73rj3de0wh8" path="res://art/tiles/Backgrounds/forest-2-far.png" id="10_llt76"]
+[ext_resource type="Texture2D" uid="uid://dbxrxw7jm8lav" path="res://art/tiles/Backgrounds/forest-3-middle.png" id="11_lr0g0"]
 [ext_resource type="Texture2D" uid="uid://ctea4lschracu" path="res://art/tiles/Backgrounds/Clouds.png" id="11_ob8yv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2si4l"]
@@ -1612,6 +1614,9 @@ sources/0 = SubResource("TileSetAtlasSource_dwdbi")
 script = ExtResource("10_hy4q3")
 background = ExtResource("9_s2xch")
 weather = ExtResource("11_ob8yv")
+landscape = ExtResource("10_llt76")
+landscape_middle = ExtResource("11_lr0g0")
+landscape_middle_scale = Vector2(0.6, 1)
 metadata/_custom_type_script = "uid://numoyhkkcqov"
 
 [node name="Intro" type="Node" unique_id=347871246]

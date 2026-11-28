@@ -4,7 +4,6 @@
 
 [node name="ParallaxScrollingScene" type="Node2D" unique_id=272629808]
 script = ExtResource("1_xvau7")
-weather_scroll = null
 
 [node name="Background" type="Parallax2D" parent="." unique_id=534883482]
 repeat_size = Vector2(1024, 0)
@@ -13,18 +12,18 @@ repeat_size = Vector2(1024, 0)
 position = Vector2(576.00006, 324.00003)
 scale = Vector2(1.6671491, 1.0000001)
 
+[node name="Landscape" type="Parallax2D" parent="." unique_id=526148404]
+
+[node name="Sprite2D" type="Sprite2D" parent="Landscape" unique_id=1257062302]
+
+[node name="LandscapeMiddle" type="Parallax2D" parent="." unique_id=1727963821]
+
+[node name="Sprite2D" type="Sprite2D" parent="LandscapeMiddle" unique_id=1294195635]
+
 [node name="Weather" type="Parallax2D" parent="." unique_id=932290295]
-scroll_scale = Vector2(0.5, 0.5)
+scroll_scale = Vector2(0, 0)
 repeat_size = Vector2(1024, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Weather" unique_id=1906101886]
 position = Vector2(270, 502.99997)
 scale = Vector2(0.605, 0.605)
-
-[node name="Landscape" type="Parallax2D" parent="." unique_id=526148404]
-
-[node name="Sprite2D" type="Sprite2D" parent="Landscape" unique_id=1257062302]
-
-[node name="ParallaxLayer4" type="Parallax2D" parent="." unique_id=1727963821]
-
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer4" unique_id=1294195635]
