@@ -1,6 +1,92 @@
-[gd_scene format=3 uid="uid://kmcu3uy41bm3"]
+[gd_scene format=4 uid="uid://kmcu3uy41bm3"]
 
 [ext_resource type="Script" uid="uid://b7uqivtsl0sn0" path="res://src/background/parallax_scrolling_scene.gd" id="1_xvau7"]
+[ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="2_26bwn"]
+[ext_resource type="Script" uid="uid://drrhypxeb6nsg" path="res://addons/lit/nodes/lit_sprite_2d.gd" id="3_hx28n"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j0220"]
+shader = ExtResource("2_26bwn")
+shader_parameter/emissive_strength = 0.0
+shader_parameter/receiver_mask = 1
+shader_parameter/receiver_z = 0
+shader_parameter/receiver_layer = 0
+shader_parameter/self_shadow = false
+shader_parameter/self_rect_count = 0
+shader_parameter/self_rects = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/specular_strength = 0.5
+shader_parameter/specular_k = 32.0
+shader_parameter/has_specular_map = false
+shader_parameter/metallic_value = 0.0
+shader_parameter/roughness_value = 1.0
+shader_parameter/shadow_steps = 64
+shader_parameter/shadow_min_step = 0.2
+shader_parameter/shadow_ramp = 0.0
+shader_parameter/directional_horizontal_scale = 32.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_cflav"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s8e1b"]
+shader = ExtResource("2_26bwn")
+shader_parameter/emissive_strength = 0.0
+shader_parameter/receiver_mask = 1
+shader_parameter/receiver_z = 0
+shader_parameter/receiver_layer = 0
+shader_parameter/self_shadow = false
+shader_parameter/self_rect_count = 0
+shader_parameter/self_rects = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/specular_strength = 0.5
+shader_parameter/specular_k = 32.0
+shader_parameter/has_specular_map = false
+shader_parameter/metallic_value = 0.0
+shader_parameter/roughness_value = 1.0
+shader_parameter/shadow_steps = 64
+shader_parameter/shadow_min_step = 0.2
+shader_parameter/shadow_ramp = 0.0
+shader_parameter/directional_horizontal_scale = 32.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_h4iiw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_003v1"]
+shader = ExtResource("2_26bwn")
+shader_parameter/emissive_strength = 0.0
+shader_parameter/receiver_mask = 1
+shader_parameter/receiver_z = 0
+shader_parameter/receiver_layer = 0
+shader_parameter/self_shadow = false
+shader_parameter/self_rect_count = 0
+shader_parameter/self_rects = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/specular_strength = 0.5
+shader_parameter/specular_k = 32.0
+shader_parameter/has_specular_map = false
+shader_parameter/metallic_value = 0.0
+shader_parameter/roughness_value = 1.0
+shader_parameter/shadow_steps = 64
+shader_parameter/shadow_min_step = 0.2
+shader_parameter/shadow_ramp = 0.0
+shader_parameter/directional_horizontal_scale = 32.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_xmqwr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cxs8w"]
+shader = ExtResource("2_26bwn")
+shader_parameter/emissive_strength = 0.0
+shader_parameter/receiver_mask = 1
+shader_parameter/receiver_z = 0
+shader_parameter/receiver_layer = 0
+shader_parameter/self_shadow = false
+shader_parameter/self_rect_count = 0
+shader_parameter/self_rects = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/specular_strength = 0.5
+shader_parameter/specular_k = 32.0
+shader_parameter/has_specular_map = false
+shader_parameter/metallic_value = 0.0
+shader_parameter/roughness_value = 1.0
+shader_parameter/shadow_steps = 64
+shader_parameter/shadow_min_step = 0.2
+shader_parameter/shadow_ramp = 0.0
+shader_parameter/directional_horizontal_scale = 32.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_73b7o"]
 
 [node name="ParallaxScrollingScene" type="Node2D" unique_id=272629808]
 script = ExtResource("1_xvau7")
@@ -9,21 +95,37 @@ script = ExtResource("1_xvau7")
 repeat_size = Vector2(1024, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=651807550]
+material = SubResource("ShaderMaterial_j0220")
 position = Vector2(576.00006, 324.00003)
 scale = Vector2(1.6671491, 1.0000001)
+texture = SubResource("CanvasTexture_cflav")
+script = ExtResource("3_hx28n")
+lit_version = "1.1.8"
 
 [node name="Landscape" type="Parallax2D" parent="." unique_id=526148404]
 
 [node name="Sprite2D" type="Sprite2D" parent="Landscape" unique_id=1257062302]
+material = SubResource("ShaderMaterial_s8e1b")
+texture = SubResource("CanvasTexture_h4iiw")
+script = ExtResource("3_hx28n")
+lit_version = "1.1.8"
 
 [node name="LandscapeMiddle" type="Parallax2D" parent="." unique_id=1727963821]
 
 [node name="Sprite2D" type="Sprite2D" parent="LandscapeMiddle" unique_id=1294195635]
+material = SubResource("ShaderMaterial_003v1")
+texture = SubResource("CanvasTexture_xmqwr")
+script = ExtResource("3_hx28n")
+lit_version = "1.1.8"
 
 [node name="Weather" type="Parallax2D" parent="." unique_id=932290295]
 scroll_scale = Vector2(0, 0)
 repeat_size = Vector2(1024, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Weather" unique_id=1906101886]
+material = SubResource("ShaderMaterial_cxs8w")
 position = Vector2(270, 502.99997)
 scale = Vector2(0.605, 0.605)
+texture = SubResource("CanvasTexture_73b7o")
+script = ExtResource("3_hx28n")
+lit_version = "1.1.8"

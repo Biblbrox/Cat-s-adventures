@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dop5dkvtdupyu"]
 
 [ext_resource type="Texture2D" uid="uid://dhfgyowkx37yb" path="res://art/effects/lpc leaf recolors/lpc leaf recolors.png" id="1_1ep4n"]
+[ext_resource type="Script" uid="uid://rwv6u82mekjf" path="res://src/effects/breeze_effect.gd" id="1_yc3ew"]
 
 [sub_resource type="CanvasItemMaterial" id="mat_add"]
 blend_mode = 1
@@ -89,6 +90,7 @@ atlas = ExtResource("1_1ep4n")
 region = Rect2(16, 49, 16, 16)
 
 [node name="BreezeEffect" type="Node2D" unique_id=511850521]
+script = ExtResource("1_yc3ew")
 
 [node name="Effect" type="GPUParticles2D" parent="." unique_id=1283949291]
 material = SubResource("mat_add")
