@@ -1,6 +1,13 @@
 # Cat's adventures game
 
-The TODO list below will be updated during the development process and should indicate the current struggles:
+Current TODO list:
+- [ ] Unify style of the terrain
+- [ ] Unify style of the mobs
+- [ ] Create enemies
+- [ ] Solve dynamic weather
+- [ ] Add lights
+
+General TODO list:
 - [ ] Make more adequate sprites for heroes;
 - [ ] Fix horrible terrain animations;
 - [ ] Fix static weather.

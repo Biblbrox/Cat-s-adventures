@@ -4,17 +4,17 @@ extends Node
 const START_MENU_PATH := "res://src/start_menu.tscn"
 
 var score
-var current_level_path = "res://src/levels/intro/intro.tscn"
+var current_level_path = "res://src/levels/area1/intro/intro.tscn"
 var current_level: Node
 
 func _get_next_level() -> String:
 	var file := current_level_path.get_file()
 	if file == "intro.tscn":
-		return "res://src/levels/level1/level1.tscn"
+		return "res://src/levels/area1/level1/level1.tscn"
 	var result := RegEx.create_from_string("\\d+").search(file)
 	if result:
 		var next_idx := result.get_string().to_int() + 1
-		var next_path := "res://src/levels/level%d/level%d.tscn" % [next_idx, next_idx]
+		var next_path := "res://src/levels/area1/level%d/level%d.tscn" % [next_idx, next_idx]
 		if ResourceLoader.exists(next_path):
 			return next_path
 	return ""
@@ -49,7 +49,8 @@ func _load_level(path: String) -> void:
 	new_game()
 
 func on_level_completed() -> void:
-	$HUD.show_level_complete()
+	_on_continue_requested()
+	# $HUD.show_level_complete()
 
 
 # Player pressed Continue button, so the next level should load 
