@@ -1,6 +1,27 @@
-[gd_scene format=3 uid="uid://de1qmsn6sp077"]
+[gd_scene format=4 uid="uid://de1qmsn6sp077"]
 
 [ext_resource type="Script" uid="uid://d3gvrp1tgclmm" path="res://src/players/mob.gd" id="1_py02u"]
+[ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="2_6ya12"]
+[ext_resource type="Script" uid="uid://ccbrgq2jxmujk" path="res://addons/lit/nodes/lit_animated_sprite_2d.gd" id="3_dal4m"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p41dk"]
+shader = ExtResource("2_6ya12")
+shader_parameter/emissive_strength = 0.0
+shader_parameter/receiver_mask = 1
+shader_parameter/receiver_z = 0
+shader_parameter/receiver_layer = 0
+shader_parameter/self_shadow = false
+shader_parameter/self_rect_count = 0
+shader_parameter/self_rects = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/specular_strength = 0.5
+shader_parameter/specular_k = 32.0
+shader_parameter/has_specular_map = false
+shader_parameter/metallic_value = 0.0
+shader_parameter/roughness_value = 1.0
+shader_parameter/shadow_steps = 64
+shader_parameter/shadow_min_step = 0.2
+shader_parameter/shadow_ramp = 0.0
+shader_parameter/directional_horizontal_scale = 32.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_b7hvx"]
 animations = [{
@@ -50,10 +71,13 @@ script = ExtResource("1_py02u")
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=40394799]
+material = SubResource("ShaderMaterial_p41dk")
 position = Vector2(-3, 0)
 scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_b7hvx")
 animation = &"swim"
+script = ExtResource("3_dal4m")
+lit_version = "1.1.8"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=449703975]
 rotation = 1.5708

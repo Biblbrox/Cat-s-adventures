@@ -1,7 +1,28 @@
-[gd_scene format=3 uid="uid://y1ma0014bqfj"]
+[gd_scene format=4 uid="uid://y1ma0014bqfj"]
 
 [ext_resource type="Script" uid="uid://b2sb4qt4s2mrd" path="res://src/players/dog.gd" id="1_2t1c1"]
 [ext_resource type="Texture2D" uid="uid://26kg235xqsi2" path="res://art/mobs/golden/Goldie-2x.png" id="2_2t1c1"]
+[ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="2_ihldi"]
+[ext_resource type="Script" uid="uid://ccbrgq2jxmujk" path="res://addons/lit/nodes/lit_animated_sprite_2d.gd" id="4_5psyp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mw6yb"]
+shader = ExtResource("2_ihldi")
+shader_parameter/emissive_strength = 0.0
+shader_parameter/receiver_mask = 1
+shader_parameter/receiver_z = 0
+shader_parameter/receiver_layer = 0
+shader_parameter/self_shadow = false
+shader_parameter/self_rect_count = 0
+shader_parameter/self_rects = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/specular_strength = 0.5
+shader_parameter/specular_k = 32.0
+shader_parameter/has_specular_map = false
+shader_parameter/metallic_value = 0.0
+shader_parameter/roughness_value = 1.0
+shader_parameter/shadow_steps = 64
+shader_parameter/shadow_min_step = 0.2
+shader_parameter/shadow_ramp = 0.0
+shader_parameter/directional_horizontal_scale = 32.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pwl70"]
 atlas = ExtResource("2_2t1c1")
@@ -85,9 +106,12 @@ script = ExtResource("1_2t1c1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=22763731]
 texture_filter = 1
+material = SubResource("ShaderMaterial_mw6yb")
 scale = Vector2(0.976, 1)
 sprite_frames = SubResource("SpriteFrames_xekqa")
 animation = &"walk"
+script = ExtResource("4_5psyp")
+lit_version = "1.1.8"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=273619431]
 scale = Vector2(0.75, 0.495)
