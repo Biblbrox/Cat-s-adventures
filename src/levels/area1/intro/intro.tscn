@@ -1695,6 +1695,7 @@ metadata/_custom_type_script = "uid://numoyhkkcqov"
 
 [node name="Intro" type="Node" unique_id=347871246]
 script = ExtResource("1_01hdc")
+level_title = "Sunny Days"
 
 [node name="Terrain" type="TileMapLayer" parent="." unique_id=242842557]
 light_mask = 3

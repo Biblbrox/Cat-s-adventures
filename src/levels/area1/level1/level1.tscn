@@ -1695,6 +1695,7 @@ metadata/_custom_type_script = "uid://numoyhkkcqov"
 
 [node name="Level1" type="Node" unique_id=347871246]
 script = ExtResource("1_01hdc")
+level_title = "The Rumors"
 
 [node name="Terrain" type="TileMapLayer" parent="." unique_id=242842557]
 z_index = 1

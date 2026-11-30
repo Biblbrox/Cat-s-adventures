@@ -1,5 +1,15 @@
 extends Player
 
+func _ready() -> void:
+	super._ready()
+
+func _on_dialog_started(timeline: StringName) -> void:
+	super._on_dialog_started(timeline)
+	var player := Session.characters.get(&"cat") as Player
+	if player == null:
+		return
+	$AnimatedSprite2D.flip_h = player.global_position.x > global_position.x
+
 func _physics_process(delta):
 	# happens at a fixed rate, 60 times per second by default. This is independent of your 
 	# game's actual framerate, and keeps physics running smoothly. You should use it for anything
