@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://ctea4lschracu" path="res://art/tiles/Backgrounds/Clouds.png" id="11_ob8yv"]
 [ext_resource type="Script" uid="uid://7156lwdhmrod" path="res://addons/lit/nodes/lit_directional_light_2d.gd" id="14_00on8"]
 [ext_resource type="Script" uid="uid://dtbtq2iowg33y" path="res://addons/lit/nodes/lit_canvas_modulate.gd" id="16_ghvps"]
+[ext_resource type="Texture2D" uid="uid://njt84jg0xrn5" path="res://art/objects/BrickHouse-4x.png" id="17_brick"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ghvps"]
 shader = ExtResource("2_ghvps")
@@ -1669,6 +1670,12 @@ shader_parameter/shadow_min_step = 0.2
 shader_parameter/shadow_ramp = 0.0
 shader_parameter/directional_horizontal_scale = 32.0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_brick"]
+resource_name = "BrickHouse"
+texture = ExtResource("17_brick")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dwdbi"]
 texture = ExtResource("7_8au8o")
 texture_region_size = Vector2i(32, 32)
@@ -1676,6 +1683,7 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_dwdbi"]
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_dwdbi")
+sources/1 = SubResource("TileSetAtlasSource_brick")
 
 [sub_resource type="Resource" id="Resource_dwdbi"]
 script = ExtResource("10_hy4q3")

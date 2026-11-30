@@ -19,6 +19,10 @@ run/main_scene="res://src/ui/start_menu.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://csildascxijs"
+
 [autoload]
 
 Events="*res://src/autoload/events.gd"

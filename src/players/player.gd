@@ -12,10 +12,14 @@ var gravity = 2500
 var can_double_jump: bool = false
 @export var controlable = true
 
+func _on_dialogic_timeline_ended() -> void:
+	unfreeze()
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
 	hide()
+	Dialogic.timeline_ended.connect(_on_dialogic_timeline_ended)
 
 func freeze() -> void:
 	controlable = false

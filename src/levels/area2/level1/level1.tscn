@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://c23mruoccvsei"]
 
-[ext_resource type="PackedScene" uid="uid://tjwvl3x0oqvi" path="res://src/levels/area1/level1/level1.tscn" id="1_sj64k"]
+[ext_resource type="PackedScene" uid="uid://cwvq8b7niqalc" path="res://src/levels/area1/level1/level1.tscn" id="1_sj64k"]
 
 [node name="Level1" unique_id=347871246 instance=ExtResource("1_sj64k")]
+
+[node name="LitDirectionalLight2D" parent="." index="10" unique_id=622406612]
+position = Vector2(488, 224)

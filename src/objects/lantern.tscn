@@ -1,0 +1,54 @@
+[gd_scene format=4 uid="uid://rawvq7xw87cg"]
+
+[ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="1_4i63k"]
+[ext_resource type="Script" uid="uid://drrhypxeb6nsg" path="res://addons/lit/nodes/lit_sprite_2d.gd" id="2_ceubd"]
+[ext_resource type="Texture2D" uid="uid://cxnhfjriuq6wp" path="res://art/objects/lampara-2x.png" id="2_qneij"]
+[ext_resource type="Script" uid="uid://blronx1n8oliq" path="res://addons/lit/nodes/lit_spot_light_2d.gd" id="3_qneij"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1a0on"]
+shader = ExtResource("1_4i63k")
+shader_parameter/emissive_strength = 0.0
+shader_parameter/receiver_mask = 1
+shader_parameter/receiver_z = 0
+shader_parameter/receiver_layer = 0
+shader_parameter/self_shadow = false
+shader_parameter/self_rect_count = 0
+shader_parameter/self_rects = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/specular_strength = 0.5
+shader_parameter/specular_k = 32.0
+shader_parameter/has_specular_map = false
+shader_parameter/metallic_value = 0.0
+shader_parameter/roughness_value = 1.0
+shader_parameter/shadow_steps = 64
+shader_parameter/shadow_min_step = 0.2
+shader_parameter/shadow_ramp = 0.0
+shader_parameter/directional_horizontal_scale = 32.0
+
+[node name="Lantern" type="Area2D" unique_id=2145739738]
+
+[node name="LitSprite2D" type="Sprite2D" parent="." unique_id=1458802396]
+material = SubResource("ShaderMaterial_1a0on")
+texture = ExtResource("2_qneij")
+script = ExtResource("2_ceubd")
+lit_version = "1.1.8"
+metadata/_custom_type_script = "uid://drrhypxeb6nsg"
+
+[node name="LitSpotLight2D" type="Node2D" parent="." unique_id=1654703712]
+position = Vector2(13, -14)
+rotation = 1.5707964
+script = ExtResource("3_qneij")
+spot_angle = 60.0
+lit_version = "1.1.8"
+color = Color(1, 0.85, 0.6, 1)
+energy = 2.5
+metadata/_custom_type_script = "uid://blronx1n8oliq"
+
+[node name="LitSpotLight2D2" type="Node2D" parent="." unique_id=1936710084]
+position = Vector2(-13, -14)
+rotation = 1.5707964
+script = ExtResource("3_qneij")
+spot_angle = 60.0
+lit_version = "1.1.8"
+color = Color(1, 0.85, 0.6, 1)
+energy = 2.5
+metadata/_custom_type_script = "uid://blronx1n8oliq"
