@@ -1,7 +1,5 @@
 extends Area2D
 
-signal event_area_entered(dialog_name)
-
 var hit = false
 @export var one_shot = false
 @export var dialog_name = ""
@@ -15,5 +13,5 @@ func _on_body_entered(body: Node2D) -> void:
 		if !player.controlable:
 			return
 		print("Player entered event area")
-		event_area_entered.emit(dialog_name)
+		Events.dialog_requested.emit(StringName(dialog_name))
 		hit = true

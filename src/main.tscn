@@ -24,6 +24,5 @@ rotation = 1.5707964
 
 [node name="HUD" parent="." unique_id=195015242 instance=ExtResource("4_uypgb")]
 
-[connection signal="continue_requested" from="HUD" to="." method="_on_hud_continue_requested"]
 [connection signal="continue_requested" from="HUD" to="." method="_on_continue_requested"]
 [connection signal="menu_requested" from="HUD" to="." method="_on_menu_requested"]

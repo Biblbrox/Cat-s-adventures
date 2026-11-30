@@ -13,7 +13,7 @@ func spawn_character(id: StringName, parent: Node, at: Vector2, playable: bool =
 	var def: CharacterDef = CHARACTERS[id]
 	var c: Player = def.scene.instantiate()
 	parent.add_child(c)
-	parent.move_child(c, 0)
+	# parent.move_child(c, 0)
 	c.global_position = at
 	c.z_index = 1
 	characters[id] = c
@@ -24,6 +24,13 @@ func spawn_character(id: StringName, parent: Node, at: Vector2, playable: bool =
 	c.freeze()
 	if playable:
 		c.unfreeze()
+		var cam := c.get_node_or_null("PlayerCamera") as Camera2D
+		if cam:
+			cam.make_current()
+	else:
+		var cam := c.get_node_or_null("PlayerCamera") as Camera2D
+		if cam:
+			cam.enabled = false
 
 	return c
 

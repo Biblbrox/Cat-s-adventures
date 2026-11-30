@@ -23,7 +23,6 @@ func _get_next_level() -> String:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Events.dialog_requested.connect(_on_area_event_area_entered)
 	Events.level_completed.connect(on_level_completed)
 	_load_level(current_level_path)
 
@@ -93,8 +92,3 @@ func _on_start_timer_timeout() -> void:
 	$ScoreTimer.start()
 
 
-# Handle dialogic events
-func _on_area_event_area_entered(dialog_name) -> void:
-	if Dialogic.current_timeline != null:
-		return
-	Dialogic.start(dialog_name)
