@@ -1820,5 +1820,4 @@ lit_version = "1.1.8"
 color = Color(0.17, 0.22, 0.36, 1)
 metadata/_custom_type_script = "uid://dtbtq2iowg33y"
 
-[connection signal="event_area_entered" from="IntroArea" to="." method="_on_event_area_event_area_entered"]
 [connection signal="marker_reached" from="FinalMarker" to="." method="_on_final_marker_reached"]

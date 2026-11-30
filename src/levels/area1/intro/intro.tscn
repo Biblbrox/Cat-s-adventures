@@ -1769,6 +1769,4 @@ lit_version = "1.1.8"
 ambient_energy = 4.0
 metadata/_custom_type_script = "uid://dtbtq2iowg33y"
 
-[connection signal="event_area_entered" from="IntroArea" to="." method="_on_event_area_event_area_entered"]
-[connection signal="event_area_entered" from="DogMeetArea" to="." method="_on_event_area_event_area_entered"]
 [connection signal="marker_reached" from="FinalMarker" to="." method="_on_final_marker_reached"]

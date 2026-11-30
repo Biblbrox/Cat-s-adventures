@@ -29,6 +29,7 @@ Events="*res://src/autoload/events.gd"
 Session="*uid://con8aqcckvryk"
 Dialogic="*uid://ds2q0uclmolvu"
 LitManager="*uid://brf2hvdtyyw3q"
+DialogService="*res://src/autoload/dialog_service.gd"
 
 [dialogic]
 
