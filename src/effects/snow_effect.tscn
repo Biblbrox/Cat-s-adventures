@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/effects/snow_effect.gd" id="1_script"]
+[ext_resource type="Shader" path="res://src/shaders/snow.gdshader" id="2_snow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_snow"]
+shader = ExtResource("2_snow")
+shader_parameter/spread = 0.5
+shader_parameter/size = 0.5
+shader_parameter/snow_color = Color(1, 1, 1, 1)
+shader_parameter/snow_transparency = 0.2
+shader_parameter/speed = 0.5
+shader_parameter/wind = 0.0
+shader_parameter/num_of_layers = 12
+shader_parameter/pattern_scale = 100.0
+
+[node name="SnowEffect" type="CanvasLayer"]
+layer = 1
+script = ExtResource("1_script")
+
+[node name="Snow" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_snow")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
