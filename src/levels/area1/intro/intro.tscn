@@ -1592,6 +1592,12 @@ sources/0 = SubResource("TileSetAtlasSource_2si4l")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8au8o"]
 shader = ExtResource("2_ghvps")
+shader_parameter/wind_amount = 2.5
+shader_parameter/wind_speed = 1.3
+shader_parameter/wind_scale = 0.01
+shader_parameter/wind_atlas_width = 1024.0
+shader_parameter/wind_base = 0.35
+shader_parameter/wind_regions = PackedVector4Array(0.34375, 0.5625, 0.0625, 0.046875, 0.8125, 0.4375, 0.15625, 0.171875, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/emissive_strength = 0.0
 shader_parameter/receiver_mask = 1
 shader_parameter/receiver_z = 0
