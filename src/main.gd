@@ -6,6 +6,7 @@ const START_MENU_PATH := "res://src/start_menu.tscn"
 var score
 var current_level_path = "res://src/levels/area1/intro/intro.tscn"
 var current_level: Node
+var _return_stack: Array[Dictionary] = []
 
 func _get_next_level() -> String:
 	var file := current_level_path.get_file()
@@ -23,11 +24,14 @@ func _get_next_level() -> String:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	add_to_group("main")
 	Events.level_completed.connect(on_level_completed)
+	Events.scene_change_requested.connect(_on_scene_change_requested)
+	Events.scene_back_requested.connect(_on_scene_back_requested)
 	_load_level(current_level_path)
 
-func _load_level(path: String) -> void:
-	print("Loading level %s" % path)
+func _load_level(path: String, spawn_id: StringName = &"") -> void:
+	print("Loading level %s at %s" % [path, spawn_id])
 
 
 	var packed_scene := load(path) as PackedScene
@@ -36,6 +40,7 @@ func _load_level(path: String) -> void:
 		return
 
 	var next_level := packed_scene.instantiate()
+	next_level.set("spawn_id", spawn_id)
 
 	if current_level != null:
 		current_level.queue_free()
@@ -46,6 +51,23 @@ func _load_level(path: String) -> void:
 
 	current_level_path = path
 	new_game()
+
+
+func _on_scene_change_requested(target_scene: String, target_spawn: StringName,
+		return_scene: String, return_spawn: StringName, remember_return: bool) -> void:
+	if remember_return:
+		_return_stack.append({"scene": current_level_path, "spawn": return_spawn})
+	_load_level(target_scene, target_spawn)
+
+
+func _on_scene_back_requested() -> void:
+	if _return_stack.is_empty():
+		return
+	var previous: Dictionary = _return_stack.pop_back()
+	_load_level(previous["scene"], previous["spawn"])
+
+
+
 
 func on_level_completed() -> void:
 	_on_continue_requested()

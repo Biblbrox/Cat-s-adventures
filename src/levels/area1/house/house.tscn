@@ -1,0 +1,130 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://src/levels/area1/house/house.gd" id="1_house"]
+[ext_resource type="Texture2D" path="res://art/objects/house/house_room_bg.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://art/objects/house/bed.png" id="3_bed"]
+[ext_resource type="Texture2D" path="res://art/objects/house/sofa.png" id="4_sofa"]
+[ext_resource type="Texture2D" path="res://art/objects/house/chair.png" id="5_chair"]
+[ext_resource type="Texture2D" path="res://art/objects/house/table_left.png" id="6_tl"]
+[ext_resource type="Texture2D" path="res://art/objects/house/table_mid.png" id="7_tm"]
+[ext_resource type="Texture2D" path="res://art/objects/house/table_right.png" id="8_tr"]
+[ext_resource type="Texture2D" path="res://art/objects/house/shelf.png" id="9_shelf"]
+[ext_resource type="Texture2D" path="res://art/objects/house/plant.png" id="10_plant"]
+[ext_resource type="Texture2D" path="res://art/objects/house/lamp.png" id="11_lamp"]
+[ext_resource type="PackedScene" path="res://src/world/portal.tscn" id="12_portal"]
+[ext_resource type="Script" path="res://addons/lit/nodes/lit_canvas_modulate.gd" id="13_lit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(640, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(32, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceiling"]
+size = Vector2(640, 16)
+
+[node name="House" type="Node"]
+script = ExtResource("1_house")
+level_title = "Home"
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+centered = false
+texture = ExtResource("2_bg")
+
+[node name="Bed" type="Sprite2D" parent="."]
+position = Vector2(40, 268)
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("3_bed")
+
+[node name="Sofa" type="Sprite2D" parent="."]
+position = Vector2(120, 268)
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("4_sofa")
+
+[node name="ChairLeft" type="Sprite2D" parent="."]
+position = Vector2(356, 268)
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("5_chair")
+
+[node name="ChairRight" type="Sprite2D" parent="."]
+position = Vector2(436, 268)
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("5_chair")
+
+[node name="TableLeft" type="Sprite2D" parent="."]
+position = Vector2(380, 284)
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("6_tl")
+
+[node name="TableMid" type="Sprite2D" parent="."]
+position = Vector2(396, 284)
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("7_tm")
+
+[node name="TableRight" type="Sprite2D" parent="."]
+position = Vector2(412, 284)
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("8_tr")
+
+[node name="Shelf" type="Sprite2D" parent="."]
+position = Vector2(536, 252)
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("9_shelf")
+
+[node name="Plant" type="Sprite2D" parent="."]
+position = Vector2(100, 284)
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("10_plant")
+
+[node name="Lamp" type="Sprite2D" parent="."]
+position = Vector2(588, 252)
+scale = Vector2(2, 2)
+centered = false
+texture = ExtResource("11_lamp")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Floor" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 316)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(16, 180)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(624, 180)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 8)
+shape = SubResource("RectangleShape2D_ceiling")
+
+[node name="Spawn_FromHouse" type="Marker2D" parent="."]
+position = Vector2(320, 296)
+
+[node name="ExitPortal" parent="." instance=ExtResource("12_portal")]
+position = Vector2(320, 272)
+target_scene = "res://src/levels/area1/level2/level2.tscn"
+target_spawn = &"HouseDoor"
+prompt_text = "Press Space to Leave"
+flags_on_use = {
+"dog_missing_pending": true,
+"dog_present": false
+}
+
+[node name="LitCanvasModulate" type="Node2D" parent="."]
+position = Vector2(32, 32)
+script = ExtResource("13_lit")
+lit_version = "1.1.8"
+color = Color(1, 0.9, 0.72, 1)

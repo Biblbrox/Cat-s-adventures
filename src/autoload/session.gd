@@ -8,6 +8,19 @@ const CHARACTERS := {
 
 var characters: Dictionary = {}       # id -> spawned character
 
+# Persistent story flags (dog present, one-shot dialogs, etc.).
+var flags: Dictionary = {}
+# Spawn id for the next scene when a level is loaded outside Main (standalone test).
+var pending_spawn: StringName = &""
+
+
+func set_flag(key: StringName, value: bool = true) -> void:
+	flags[key] = value
+
+
+func get_flag(key: StringName, default: bool = false) -> bool:
+	return bool(flags.get(key, default))
+
 
 func spawn_character(id: StringName, parent: Node, at: Vector2, playable: bool = false) -> Node2D:
 	var def: CharacterDef = CHARACTERS[id]

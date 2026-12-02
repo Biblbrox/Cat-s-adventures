@@ -30,6 +30,7 @@ Session="*uid://con8aqcckvryk"
 Dialogic="*uid://ds2q0uclmolvu"
 LitManager="*uid://brf2hvdtyyw3q"
 DialogService="*res://src/autoload/dialog_service.gd"
+PromptUI="*res://src/autoload/prompt_ui.gd"
 
 [dialogic]
 
@@ -40,8 +41,11 @@ directories/dch_directory={
 }
 directories/dtl_directory={
 "dog_first_meet": "res://dialogs/characters/dog_first_meet.dtl",
+"dog_missing": "res://dialogs/characters/dog_missing.dtl",
+"dog_missing_inside": "res://dialogs/characters/dog_missing_inside.dtl",
 "intro": "res://dialogs/intro.dtl",
-"the_rumors": "res://dialogs/characters/the_rumors.dtl"
+"the_rumors": "res://dialogs/characters/the_rumors.dtl",
+"the_winter": "res://dialogs/characters/the_winter.dtl"
 }
 text/letter_speed=0.01
 text/initial_text_reveal_skippable=true
@@ -75,7 +79,7 @@ audio/channel_defaults={
 "volume": 0.0
 }
 }
-layout/style_list=["res://dialogs/style.tres", ""]
+layout/style_list=["res://dialogs/style.tres"]
 layout/default_style="res://dialogs/style.tres"
 glossary/default_case_sensitive=true
 layout/style_directory={
