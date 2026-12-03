@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://dx1hs01yh8640" path="res://src/event_area.tscn" id="3_lr0g0"]
 [ext_resource type="PackedScene" uid="uid://cmhg4y0w2yyiw" path="res://src/objects/final_marker.tscn" id="4_00on8"]
 [ext_resource type="Script" uid="uid://cekuun21ika3v" path="res://addons/lit/nodes/lit_tile_map_layer.gd" id="4_8au8o"]
-[ext_resource type="PackedScene" uid="uid://dop5dkvtdupyu" path="res://src/effects/breeze_effect.tscn" id="5_pukvv"]
 [ext_resource type="Texture2D" uid="uid://c4wd58ai65k8m" path="res://art/tiles/Normal/TX Village Props Winter.png" id="7_8au8o"]
 [ext_resource type="PackedScene" uid="uid://kmcu3uy41bm3" path="res://src/background/parallax_scrolling_scene.tscn" id="8_fsqgv"]
 [ext_resource type="Script" uid="uid://numoyhkkcqov" path="res://src/background/parallax_theme.gd" id="10_hy4q3"]
@@ -1749,13 +1748,6 @@ target_scene = "res://src/levels/area1/house/house.tscn"
 target_spawn = &"FromHouse"
 return_spawn = &"HouseDoor"
 remember_return = true
-
-[node name="BreezeEffect" parent="." unique_id=1380404707 instance=ExtResource("5_pukvv")]
-modulate = Color(0.6, 0.62, 0.75, 1)
-position = Vector2(488, 608)
-scale = Vector2(2, 2)
-green_amount = 5
-orange_amount = 40
 
 [node name="Vegetation" type="TileMapLayer" parent="." unique_id=298699233]
 material = SubResource("ShaderMaterial_pukvv")
