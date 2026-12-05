@@ -1787,7 +1787,7 @@ shadow_hardness = 0.3
 metadata/_custom_type_script = "uid://7156lwdhmrod"
 
 [node name="Lantern" parent="." unique_id=1248280233 instance=ExtResource("16_a4reb")]
-position = Vector2(576, 532)
+position = Vector2(608, 532)
 scale = Vector2(2, 2)
 
 [node name="LanternStart" parent="." unique_id=1248280234 instance=ExtResource("16_a4reb")]
