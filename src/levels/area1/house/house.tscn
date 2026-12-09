@@ -115,13 +115,8 @@ position = Vector2(320, 296)
 
 [node name="ExitPortal" parent="." instance=ExtResource("12_portal")]
 position = Vector2(320, 272)
-target_scene = "res://src/levels/area1/level2/level2.tscn"
-target_spawn = &"HouseDoor"
+use_return_stack = true
 prompt_text = "Press Space to Leave"
-flags_on_use = {
-"dog_missing_pending": true,
-"dog_present": false
-}
 
 [node name="LitCanvasModulate" type="Node2D" parent="."]
 position = Vector2(32, 32)

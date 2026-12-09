@@ -14,10 +14,10 @@ func _on_body_entered(body: Node2D) -> void:
 		var player = body as Player
 		if !player.controlable:
 			return
-		if event_key != &"" and Session.get_flag(StringName("event:" + String(event_key))):
+		if event_key != &"" and StoryState.has_seen_event(event_key):
 			return
 		print("Player entered event area")
 		if event_key != &"":
-			Session.set_flag(StringName("event:" + String(event_key)))
+			StoryState.mark_event_seen(event_key)
 		Events.dialog_requested.emit(StringName(dialog_name))
 		hit = true

@@ -17,6 +17,14 @@ uniform float speed_2: hint_range(0.0, 4.0) = 0.15;
 uniform float smoke_persistance: hint_range(0.0, 8.0) = 2.5;
 uniform float smoke_amplitude: hint_range(0.0, 4.0) = 0.55;
 uniform float smoke_starting_offset: hint_range(0.0, 2.0) = 0.02;
+uniform float world_scale : hint_range(0.0001, 0.1) = 0.001;
+
+// World-space mapping, updated by fog_effect.gd.
+uniform vec2 viewport_size = vec2(1152.0, 648.0);
+uniform vec2 camera_center = vec2(0.0);
+uniform vec2 camera_zoom = vec2(1.0);
+
+uniform float opacity : hint_range(0.0, 1.0) = 0.35;
 
 float rand(vec2 co) {
 	return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453);
@@ -84,6 +92,9 @@ float complex_fbm(vec2 p) {
 }
 
 void fragment() {
-	float fbm = complex_fbm(UV);
+	vec2 screen_px = UV * viewport_size;
+	vec2 world_px = (screen_px - viewport_size * 0.5) / camera_zoom + camera_center;
+	float fbm = complex_fbm(world_px * world_scale);
 	COLOR = texture(color_gradient, vec2(fbm));
+	COLOR.a *= opacity;
 }

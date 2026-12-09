@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://cpa2qb3trjq4k" path="res://addons/lit/nodes/lit_point_light_2d.gd" id="21_windowlight"]
 [ext_resource type="PackedScene" path="res://src/effects/snow_effect.tscn" id="22_snow"]
 [ext_resource type="PackedScene" path="res://src/world/portal.tscn" id="30_portal"]
+[ext_resource type="Script" uid="uid://dyfnbk4hs1kfr" path="res://src/effects/weather_controller.gd" id="31_weather"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fsqgv"]
 shader = ExtResource("2_ghvps")
@@ -1846,5 +1847,8 @@ color = Color(0.17, 0.22, 0.36, 1)
 metadata/_custom_type_script = "uid://dtbtq2iowg33y"
 
 [node name="SnowEffect" parent="." unique_id=1248280240 instance=ExtResource("22_snow")]
+
+[node name="Weather" type="Node" parent="." unique_id=654714022]
+script = ExtResource("31_weather")
 
 [connection signal="marker_reached" from="FinalMarker" to="." method="_on_final_marker_reached"]

@@ -27,6 +27,8 @@ buses/default_bus_layout="uid://csildascxijs"
 
 Events="*res://src/autoload/events.gd"
 Session="*uid://con8aqcckvryk"
+StoryState="*res://src/autoload/story_state.gd"
+SceneRouter="*res://src/autoload/scene_router.gd"
 Dialogic="*uid://ds2q0uclmolvu"
 LitManager="*uid://brf2hvdtyyw3q"
 DialogService="*res://src/autoload/dialog_service.gd"

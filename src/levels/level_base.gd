@@ -13,9 +13,8 @@ const TITLE_SCENE := preload("res://src/ui/level_title.tscn")
 
 
 func _ready() -> void:
-	if spawn_id.is_empty() and not Session.pending_spawn.is_empty():
-		spawn_id = Session.pending_spawn
-		Session.pending_spawn = &""
+	if spawn_id.is_empty():
+		spawn_id = SceneRouter.consume_pending_spawn()
 	_show_level_title()
 
 

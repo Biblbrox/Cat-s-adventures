@@ -1,20 +1,19 @@
 class_name LevelPortal
 extends Area2D
 
-## Reusable scene transition trigger. Place at a location, set target_scene/spawn.
+## Reusable scene transition trigger. Place at a door and configure its targets.
 ## Press Space (ui_accept) while inside. No per-level script needed.
 
+signal used
+
 @export_file("*.tscn") var target_scene: String
-@export var target_spawn: StringName = &"Spawn_Default"
+@export var target_spawn: StringName = &""
 @export_file("*.tscn") var return_scene: String
-@export var return_spawn: StringName = &"Spawn_Default"
+@export var return_spawn: StringName = &""
 @export var remember_return := false
 @export var use_return_stack := false
 @export var auto_trigger := false
-@export var one_shot := false
 @export var prompt_text := "Press Space to Enter"
-## Flags applied through Session when the portal is used.
-@export var flags_on_use: Dictionary = {}
 
 var _inside := false
 var _armed := false
@@ -31,15 +30,6 @@ func _ready() -> void:
 	await get_tree().create_timer(0.35).timeout
 	_armed = true
 	if _inside:
-		_show_prompt()
-
-
-func _on_dialog_started(_timeline: StringName) -> void:
-	_hide_prompt()
-
-
-func _on_dialog_finished() -> void:
-	if _inside and _armed and not _used:
 		_show_prompt()
 
 
@@ -74,21 +64,21 @@ func _use() -> void:
 		return
 	_used = true
 	_hide_prompt()
-	for key in flags_on_use.keys():
-		Session.set_flag(StringName(key), bool(flags_on_use[key]))
+	used.emit()
 
-	var main := get_tree().get_first_node_in_group("main")
-	if main and main.has_method("_on_scene_change_requested"):
-		if use_return_stack:
-			Events.scene_back_requested.emit()
-		else:
-			Events.scene_change_requested.emit(target_scene, target_spawn, return_scene, return_spawn, remember_return)
-		return
+	if use_return_stack:
+		SceneRouter.go_back()
+	else:
+		SceneRouter.go_to(target_scene, target_spawn, remember_return, return_scene, return_spawn)
 
-	# Standalone level run (no Main): switch scenes directly and pass the spawn id.
-	if not target_scene.is_empty():
-		Session.pending_spawn = target_spawn
-		get_tree().change_scene_to_file(target_scene)
+
+func _on_dialog_started(_timeline: StringName) -> void:
+	_hide_prompt()
+
+
+func _on_dialog_finished() -> void:
+	if _inside and _armed and not _used:
+		_show_prompt()
 
 
 func _show_prompt() -> void:

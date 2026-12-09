@@ -6,14 +6,18 @@ var player: Player
 func _ready() -> void:
 	super._ready()
 
-	if Session.get_flag(&"dog_present", true):
+	if StoryState.dog_present:
 		Session.spawn_character(&"dog", self, $DogStartPosition.global_position)
 
 	player = Session.spawn_character(&"cat", self, get_spawn_position(), true)
 
-	if Session.get_flag(&"dog_missing_pending", false) and not Session.get_flag(&"dog_missing_seen", false):
-		Session.set_flag(&"dog_missing_pending", false)
-		Session.set_flag(&"dog_missing_seen", true)
+	var weather := get_node_or_null("Weather")
+	if weather and StoryState.aurum_missing:
+		weather.activate_fog()
+
+	if StoryState.dog_missing_pending and not StoryState.dog_missing_seen:
+		StoryState.dog_missing_pending = false
+		StoryState.dog_missing_seen = true
 		_show_dog_missing()
 
 
