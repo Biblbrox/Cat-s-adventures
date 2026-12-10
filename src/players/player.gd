@@ -20,6 +20,12 @@ var run_speed = 350
 var gravity = 2500
 @export var controlable = true
 
+var base_position: Vector2 = Vector2.INF
+@export_node_path("Camera2D") var camera_path: NodePath
+@onready var _camera: Camera2D = get_node(camera_path)
+@onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
+var _sprite_base: Vector2
+
 var _coyote := 0.0
 var _jump_buffer := 0.0
 var _jumping := false
@@ -42,6 +48,7 @@ func _ready() -> void:
 	hide()
 	Events.dialog_started.connect(_on_dialog_started)
 	Events.dialog_finished.connect(_on_dialog_finished)
+	_sprite_base = _sprite.position
 	if DialogService.is_active():
 		freeze()
 
@@ -140,12 +147,11 @@ func handle_gravity(delta):
 	if is_on_floor() and velocity.y >= 0.0:
 		_jumping = false
 
-func _physics_process(delta):
-	# happens at a fixed rate, 60 times per second by default. This is independent of your 
-	# game's actual framerate, and keeps physics running smoothly. You should use it for anything
-	# that involves the physics engine, like moving a body that collides with the environment.
-	handle_gravity(delta)
+func _process(delta: float) -> void:
+	if _camera:
+		_sprite.position = _sprite_base + _camera.offset
 
+func handle_movement():
 	if velocity.x != 0:
 		$AnimatedSprite2D.flip_h = velocity.x > 0
 		if velocity.y == 0:
@@ -158,6 +164,15 @@ func _physics_process(delta):
 		$AnimatedSprite2D.play()
 	else:
 		$AnimatedSprite2D.stop()
+
+func _physics_process(delta):
+	# happens at a fixed rate, 60 times per second by default. This is independent of your 
+	# game's actual framerate, and keeps physics running smoothly. You should use it for anything
+	# that involves the physics engine, like moving a body that collides with the environment.
+	#
+	handle_gravity(delta)
+	handle_movement()
+
 
 
 func play_animation(animation_name):

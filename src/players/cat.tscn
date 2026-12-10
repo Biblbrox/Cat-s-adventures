@@ -218,6 +218,7 @@ size = Vector2(28, 28)
 
 [node name="Cat" type="CharacterBody2D" unique_id=1695927883]
 script = ExtResource("1_icdxa")
+camera_path = NodePath("PlayerCamera")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=646653999]
 material = SubResource("ShaderMaterial_47h7g")
