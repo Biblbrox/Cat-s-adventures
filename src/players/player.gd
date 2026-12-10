@@ -68,9 +68,8 @@ func get_input():
 	if Input.is_action_pressed('ui_left'):
 		velocity.x -= run_speed
 
-func _try_dash() -> void:
-	if not controlable or not _can_dash or _dash_cooldown_left > 0.0:
-		return
+func _apply_dash():
+	Events.dash_started.emit()
 	var dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	if dir == Vector2.ZERO:
 		dir = Vector2(1.0 if $AnimatedSprite2D.flip_h else -1.0, 0.0)
@@ -81,6 +80,14 @@ func _try_dash() -> void:
 	_can_dash = false
 	_jumping = false
 	_coyote = 0.0
+
+func _try_dash() -> void:
+	if not controlable or not _can_dash or _dash_cooldown_left > 0.0:
+		return
+
+	_apply_dash()
+
+	
 
 func handle_gravity(delta):
 	_dash_cooldown_left = maxf(_dash_cooldown_left - delta, 0.0)

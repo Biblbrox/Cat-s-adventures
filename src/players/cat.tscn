@@ -5,10 +5,17 @@
 [ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="2_lm07q"]
 [ext_resource type="Texture2D" uid="uid://dkxsjihfntccu" path="res://art/mobs/player/cat_walk_sheet.png" id="3_4rfqw"]
 [ext_resource type="Script" uid="uid://ccbrgq2jxmujk" path="res://addons/lit/nodes/lit_animated_sprite_2d.gd" id="5_swss6"]
+[ext_resource type="Script" uid="uid://bambosbrgtset" path="res://src/players/camera.gd" id="6_swss6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_47h7g"]
 shader = ExtResource("2_lm07q")
 shader_parameter/emissive_strength = 0.0
+shader_parameter/wind_amount = 0.0
+shader_parameter/wind_speed = 0.0
+shader_parameter/wind_scale = 0.0
+shader_parameter/wind_atlas_width = 2048.0
+shader_parameter/wind_base = 0.35
+shader_parameter/wind_regions = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/receiver_mask = 1
 shader_parameter/receiver_z = 0
 shader_parameter/receiver_layer = 0
@@ -228,3 +235,4 @@ shape = SubResource("RectangleShape2D_t74bc")
 
 [node name="PlayerCamera" type="Camera2D" parent="." unique_id=1114947609]
 zoom = Vector2(2, 2)
+script = ExtResource("6_swss6")
