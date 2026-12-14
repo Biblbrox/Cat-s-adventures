@@ -12,6 +12,12 @@ size = Vector2(48, 56)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xfcis"]
 shader = ExtResource("2_af1sl")
 shader_parameter/emissive_strength = 0.0
+shader_parameter/wind_amount = 0.0
+shader_parameter/wind_speed = 0.0
+shader_parameter/wind_scale = 0.0
+shader_parameter/wind_atlas_width = 2048.0
+shader_parameter/wind_base = 0.35
+shader_parameter/wind_regions = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/receiver_mask = 1
 shader_parameter/receiver_z = 0
 shader_parameter/receiver_layer = 0

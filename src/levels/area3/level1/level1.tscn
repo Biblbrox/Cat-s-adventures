@@ -1,31 +1,27 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://dpokmpvw2724l"]
 
-[ext_resource type="Script" path="res://src/levels/level_template.gd" id="1_01hdc"]
+[ext_resource type="Script" uid="uid://bp5phxc7l0oxu" path="res://src/levels/level_template.gd" id="1_01hdc"]
 [ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="2_ghvps"]
-[ext_resource type="Texture2D" path="res://art/tiles/Normal/TX Tileset Ground Sand.png" id="2_llt76"]
-[ext_resource type="PackedScene" uid="uid://dx1hs01yh8640" path="res://src/event_area.tscn" id="3_lr0g0"]
+[ext_resource type="Texture2D" uid="uid://c1t7f8usckf41" path="res://art/tiles/Normal/TX Tileset Ground Sand.png" id="2_llt76"]
 [ext_resource type="PackedScene" uid="uid://cmhg4y0w2yyiw" path="res://src/objects/final_marker.tscn" id="4_00on8"]
 [ext_resource type="Script" uid="uid://cekuun21ika3v" path="res://addons/lit/nodes/lit_tile_map_layer.gd" id="4_8au8o"]
-[ext_resource type="PackedScene" uid="uid://dop5dkvtdupyu" path="res://src/effects/breeze_effect.tscn" id="5_pukvv"]
 [ext_resource type="Texture2D" uid="uid://6evvvnhnemx6" path="res://art/tiles/Normal/TX Village Props Autumn.png" id="7_8au8o"]
-[ext_resource type="PackedScene" uid="uid://kmcu3uy41bm3" path="res://src/background/parallax_scrolling_scene.tscn" id="8_fsqgv"]
-[ext_resource type="Script" uid="uid://numoyhkkcqov" path="res://src/background/parallax_theme.gd" id="10_hy4q3"]
-[ext_resource type="Texture2D" uid="uid://bb73rj3de0wh8" path="res://art/tiles/Backgrounds/forest-2-far.png" id="10_llt76"]
-[ext_resource type="Texture2D" uid="uid://dbxrxw7jm8lav" path="res://art/tiles/Backgrounds/forest-3-middle.png" id="11_lr0g0"]
-[ext_resource type="Texture2D" uid="uid://ctea4lschracu" path="res://art/tiles/Backgrounds/Clouds.png" id="11_ob8yv"]
 [ext_resource type="Script" uid="uid://7156lwdhmrod" path="res://addons/lit/nodes/lit_directional_light_2d.gd" id="14_00on8"]
-[ext_resource type="PackedScene" uid="uid://rawvq7xw87cg" path="res://src/objects/lantern.tscn" id="16_a4reb"]
 [ext_resource type="Texture2D" uid="uid://njt84jg0xrn5" path="res://art/objects/BrickHouse-4x.png" id="17_brick"]
 [ext_resource type="Script" uid="uid://dtbtq2iowg33y" path="res://addons/lit/nodes/lit_canvas_modulate.gd" id="18_ssmdx"]
-[ext_resource type="Texture2D" uid="uid://cpvhlc4nqu35y" path="res://art/tiles/Backgrounds/Background_dark_v2.png" id="19_nightsky"]
 [ext_resource type="Texture2D" uid="uid://drnd5bq6ngldp" path="res://art/objects/BrickHouse_windows_mask.png" id="20_windowmask"]
-[ext_resource type="Script" uid="uid://cpa2qb3trjq4k" path="res://addons/lit/nodes/lit_point_light_2d.gd" id="21_windowlight"]
+[ext_resource type="Texture2D" uid="uid://bf5dkix1vviy7" path="res://art/tiles/Backgrounds/SunnyBackground.png" id="44_sunny"]
+[ext_resource type="Texture2D" uid="uid://dda3mg243lllr" path="res://art/tiles/Dark/landscape_desert_mesas.png" id="45_dunes"]
 
-[ext_resource type="Texture2D" path="res://art/tiles/Backgrounds/SunnyBackground.png" id="44_sunny"]
-[ext_resource type="Texture2D" path="res://art/tiles/Dark/landscape_desert_mesas.png" id="45_dunes"]
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fsqgv"]
 shader = ExtResource("2_ghvps")
 shader_parameter/emissive_strength = 0.0
+shader_parameter/wind_amount = 0.0
+shader_parameter/wind_speed = 0.0
+shader_parameter/wind_scale = 0.0
+shader_parameter/wind_atlas_width = 2048.0
+shader_parameter/wind_base = 0.35
+shader_parameter/wind_regions = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/receiver_mask = 1
 shader_parameter/receiver_z = 0
 shader_parameter/receiver_layer = 0
@@ -1597,13 +1593,13 @@ sources/0 = SubResource("TileSetAtlasSource_2si4l")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pukvv"]
 shader = ExtResource("2_ghvps")
+shader_parameter/emissive_strength = 0.0
 shader_parameter/wind_amount = 2.5
 shader_parameter/wind_speed = 1.3
 shader_parameter/wind_scale = 0.01
 shader_parameter/wind_atlas_width = 1024.0
 shader_parameter/wind_base = 0.35
 shader_parameter/wind_regions = PackedVector4Array(0.34375, 0.5625, 0.0625, 0.046875, 0.8125, 0.4375, 0.15625, 0.171875, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/emissive_strength = 0.0
 shader_parameter/receiver_mask = 1
 shader_parameter/receiver_z = 0
 shader_parameter/receiver_layer = 0
@@ -1656,6 +1652,12 @@ sources/0 = SubResource("TileSetAtlasSource_ipm0e")
 shader = ExtResource("2_ghvps")
 shader_parameter/emissive_strength = 1.5
 shader_parameter/emissive_mask = ExtResource("20_windowmask")
+shader_parameter/wind_amount = 0.0
+shader_parameter/wind_speed = 0.0
+shader_parameter/wind_scale = 0.0
+shader_parameter/wind_atlas_width = 2048.0
+shader_parameter/wind_base = 0.35
+shader_parameter/wind_regions = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/receiver_mask = 1
 shader_parameter/receiver_z = 0
 shader_parameter/receiver_layer = 0
@@ -1693,45 +1695,35 @@ occlusion_layer_0/sdf_collision = true
 sources/0 = SubResource("TileSetAtlasSource_dwdbi")
 sources/1 = SubResource("TileSetAtlasSource_brick")
 
-[sub_resource type="Resource" id="Resource_dwdbi"]
-script = ExtResource("10_hy4q3")
-background = ExtResource("44_sunny")
-weather = null
-landscape = null
-landscape_middle = null
-metadata/_custom_type_script = "uid://numoyhkkcqov"
-
 [node name="Level1" type="Node" unique_id=347871246]
 script = ExtResource("1_01hdc")
 level_title = "The desert"
 
-[node name="Background" type="CanvasLayer" parent="."]
+[node name="Background" type="CanvasLayer" parent="." unique_id=553226128]
 layer = -10
 
-[node name="Backdrop" type="TextureRect" parent="Background"]
+[node name="Backdrop" type="TextureRect" parent="Background" unique_id=1955439593]
+modulate = Color(1, 0.88, 0.68, 1)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("44_sunny")
 expand_mode = 1
-stretch_mode = 0
-modulate = Color(1, 0.88, 0.68, 1)
-mouse_filter = 2
 
-[node name="Dunes" type="TextureRect" parent="Background"]
+[node name="Dunes" type="TextureRect" parent="Background" unique_id=1029858022]
+anchors_preset = -1
 anchor_top = 0.55
 anchor_right = 1.0
 anchor_bottom = 0.55
 offset_top = -190.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
 texture = ExtResource("45_dunes")
 expand_mode = 1
-stretch_mode = 0
-modulate = Color(1, 1, 1, 1)
-mouse_filter = 2
 
 [node name="Terrain" type="TileMapLayer" parent="." unique_id=242842557]
 z_index = 1
@@ -1747,7 +1739,6 @@ position = Vector2(1248, 504)
 
 [node name="Vegetation" type="TileMapLayer" parent="." unique_id=298699233]
 material = SubResource("ShaderMaterial_pukvv")
-tile_map_data = PackedByteArray()
 tile_set = SubResource("TileSet_ipm0e")
 script = ExtResource("4_8au8o")
 lit_version = "1.1.8"
@@ -1757,7 +1748,6 @@ metadata/_custom_type_script = "uid://cekuun21ika3v"
 [node name="Objects" type="TileMapLayer" parent="." unique_id=913279210]
 material = SubResource("ShaderMaterial_s2xch")
 position = Vector2(64, 0)
-tile_map_data = PackedByteArray()
 tile_set = SubResource("TileSet_dwdbi")
 script = ExtResource("4_8au8o")
 lit_version = "1.1.8"

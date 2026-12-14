@@ -7,6 +7,12 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j0220"]
 shader = ExtResource("2_26bwn")
 shader_parameter/emissive_strength = 0.0
+shader_parameter/wind_amount = 0.0
+shader_parameter/wind_speed = 0.0
+shader_parameter/wind_scale = 0.0
+shader_parameter/wind_atlas_width = 2048.0
+shader_parameter/wind_base = 0.35
+shader_parameter/wind_regions = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/receiver_mask = 1
 shader_parameter/receiver_z = 0
 shader_parameter/receiver_layer = 0
@@ -28,6 +34,12 @@ shader_parameter/directional_horizontal_scale = 32.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s8e1b"]
 shader = ExtResource("2_26bwn")
 shader_parameter/emissive_strength = 0.0
+shader_parameter/wind_amount = 0.0
+shader_parameter/wind_speed = 0.0
+shader_parameter/wind_scale = 0.0
+shader_parameter/wind_atlas_width = 2048.0
+shader_parameter/wind_base = 0.35
+shader_parameter/wind_regions = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/receiver_mask = 1
 shader_parameter/receiver_z = 0
 shader_parameter/receiver_layer = 0
@@ -49,6 +61,12 @@ shader_parameter/directional_horizontal_scale = 32.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_003v1"]
 shader = ExtResource("2_26bwn")
 shader_parameter/emissive_strength = 0.0
+shader_parameter/wind_amount = 0.0
+shader_parameter/wind_speed = 0.0
+shader_parameter/wind_scale = 0.0
+shader_parameter/wind_atlas_width = 2048.0
+shader_parameter/wind_base = 0.35
+shader_parameter/wind_regions = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/receiver_mask = 1
 shader_parameter/receiver_z = 0
 shader_parameter/receiver_layer = 0
@@ -70,6 +88,12 @@ shader_parameter/directional_horizontal_scale = 32.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cxs8w"]
 shader = ExtResource("2_26bwn")
 shader_parameter/emissive_strength = 0.0
+shader_parameter/wind_amount = 0.0
+shader_parameter/wind_speed = 0.0
+shader_parameter/wind_scale = 0.0
+shader_parameter/wind_atlas_width = 2048.0
+shader_parameter/wind_base = 0.35
+shader_parameter/wind_regions = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/receiver_mask = 1
 shader_parameter/receiver_z = 0
 shader_parameter/receiver_layer = 0

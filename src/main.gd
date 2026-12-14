@@ -23,6 +23,7 @@ func _ready() -> void:
 	add_to_group("main")
 	Events.level_completed.connect(on_level_completed)
 	_load_level(current_level_path)
+	get_viewport().canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 
 
 func load_world(path: String, spawn_id: StringName = &"") -> void:
