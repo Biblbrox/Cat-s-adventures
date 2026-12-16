@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cu37vud6qmlsx"]
 
-[ext_resource type="Script" uid="uid://bw4tjalqkst3m" path="res://src/levels/area1/house/house.gd" id="1_house"]
+[ext_resource type="Script" uid="uid://bw4tjalqkst3m" path="res://src/levels/Area1 (Home)/house/house.gd" id="1_house"]
 [ext_resource type="Texture2D" uid="uid://ye32twnutsov" path="res://art/objects/house/house_room_bg.png" id="2_bg"]
 [ext_resource type="Texture2D" uid="uid://cnip0352y6lid" path="res://art/objects/house/bed.png" id="3_bed"]
 [ext_resource type="Texture2D" uid="uid://ekkgym47m40x" path="res://art/objects/house/sofa.png" id="4_sofa"]
@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://b6i5yu057c0ff" path="res://art/objects/house/shelf.png" id="9_shelf"]
 [ext_resource type="Texture2D" uid="uid://byguu8s2ny2km" path="res://art/objects/house/plant.png" id="10_plant"]
 [ext_resource type="Texture2D" uid="uid://dst7052206nue" path="res://art/objects/house/lamp.png" id="11_lamp"]
-[ext_resource type="PackedScene" path="res://src/world/portal.tscn" id="12_portal"]
+[ext_resource type="PackedScene" uid="uid://b1kone4osfedl" path="res://src/world/portal.tscn" id="12_portal"]
 [ext_resource type="Script" uid="uid://dtbtq2iowg33y" path="res://addons/lit/nodes/lit_canvas_modulate.gd" id="13_lit"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]

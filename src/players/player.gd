@@ -1,38 +1,45 @@
 extends CharacterBody2D
 class_name Player
 
+# Celeste-style movement adapted taken and modified from
+# https://github.com/yusufkaanocak/Celeste-Movement
+
 signal hit
 
-@export var speed = 400
-var screen_size
+# Movement constants adapted from the reference (which was authored for 60 Hz).
+const ACCELERATION := 3000.0
+const MAX_RUN_SPEED := 300.0
+const MAX_FALL_SPEED := 1200.0
+const JUMP_SPEED := 600.0
+const MIN_JUMP_SPEED := 200.0
+const COYOTE_TIME := 0.1
+const JUMP_BUFFER_TIME := 0.16
+const WALL_JUMP_X_SPEED := 300.0
+const WALL_JUMP_LOCK_TIME := 0.16
+const WALL_SLIDE_FACTOR := 0.8
+const CLIMB_SPEED := 200.0
+const GRAVITY := 2100.0
+const DASH_SPEED := 600.0
+const DASH_DURATION := 0.25
 
-var run_speed = 350
-@export var jump_speed: float = -700.0
-@export_range(0.0, 1.0) var jump_cut: float = 0.45
-@export var coyote_time: float = 0.1
-@export var jump_buffer_time: float = 0.1
-@export var fall_gravity_multiplier: float = 1.5
-@export var max_fall_speed: float = 1000.0
-@export var dash_speed: float = 900.0
-@export var dash_duration: float = 0.14
-@export var dash_cooldown: float = 0.15
-@export var dash_end_speed: float = 0.55
-var gravity = 2500
 @export var controlable = true
-
-var base_position: Vector2 = Vector2.INF
 @export_node_path("Camera2D") var camera_path: NodePath
-@onready var _camera: Camera2D = get_node(camera_path)
+@onready var _camera: Camera2D = (get_node_or_null(camera_path) as Camera2D) if not camera_path.is_empty() else null
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 var _sprite_base: Vector2
 
-var _coyote := 0.0
-var _jump_buffer := 0.0
-var _jumping := false
-var _dashing := false
+var _axis := Vector2.ZERO
+var _facing := 1.0
+var _coyote_timer := 0.0
+var _jump_buffer_timer := 0.0
+var _wall_jump_lock := 0.0
 var _dash_time := 0.0
-var _dash_cooldown_left := 0.0
-var _can_dash := true
+var _can_jump := false
+var _is_dashing := false
+var _has_dashed := false
+var _is_grabbing := false
+var _wall_sliding := false
+
 
 func _on_dialog_started(_timeline: StringName) -> void:
 	freeze()
@@ -42,15 +49,14 @@ func _on_dialog_finished() -> void:
 	unfreeze()
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	screen_size = get_viewport_rect().size
 	hide()
 	Events.dialog_started.connect(_on_dialog_started)
 	Events.dialog_finished.connect(_on_dialog_finished)
 	_sprite_base = _sprite.position
 	if DialogService.is_active():
 		freeze()
+
 
 func freeze() -> void:
 	controlable = false
@@ -60,122 +66,168 @@ func unfreeze() -> void:
 	controlable = true
 
 
-func toggle_freeze():
+func toggle_freeze() -> void:
 	controlable = not controlable
 	if not controlable:
 		velocity = Vector2.ZERO
 
 
-func get_input():
-	velocity.x = 0
+func _read_axis() -> void:
+	_axis = Vector2.ZERO
 	if not controlable:
 		return
-	if Input.is_action_pressed('ui_right'):
-		velocity.x += run_speed
-	if Input.is_action_pressed('ui_left'):
-		velocity.x -= run_speed
+	_axis.x = float(int(Input.is_action_pressed("ui_right")) - int(Input.is_action_pressed("ui_left")))
+	_axis.y = float(int(Input.is_action_pressed("ui_down")) - int(Input.is_action_pressed("ui_up")))
+	_axis = _axis.normalized()
 
-func _apply_dash():
-	Events.dash_started.emit()
-	var dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+
+func _wall_in_front() -> bool:
+	if is_on_wall():
+		var normal := get_wall_normal()
+		if normal.x * _facing < -0.5:
+			return true
+	return test_move(global_transform, Vector2(_facing * 3.0, 0.0))
+
+
+func _jump() -> void:
+	velocity.y = -JUMP_SPEED
+	_can_jump = false
+	_coyote_timer = 0.0
+	_is_grabbing = false
+
+
+func _wall_jump() -> void:
+	velocity.x = -WALL_JUMP_X_SPEED * _facing
+	velocity.y = -JUMP_SPEED
+	_facing = -_facing
+	_wall_jump_lock = WALL_JUMP_LOCK_TIME
+	_is_grabbing = false
+	_wall_sliding = false
+	_can_jump = false
+	_coyote_timer = 0.0
+
+
+func _start_dash() -> void:
+	var dir := _axis
 	if dir == Vector2.ZERO:
-		dir = Vector2(1.0 if $AnimatedSprite2D.flip_h else -1.0, 0.0)
-	velocity = dir.normalized() * dash_speed
-	_dashing = true
-	_dash_time = dash_duration
-	_dash_cooldown_left = dash_duration + dash_cooldown
-	_can_dash = false
-	_jumping = false
-	_coyote = 0.0
+		dir = Vector2(_facing, 0.0)
+	velocity = dir.normalized() * DASH_SPEED
+	_is_dashing = true
+	_has_dashed = true
+	_dash_time = DASH_DURATION
+	_is_grabbing = false
+	_wall_sliding = false
+	Events.dash_started.emit()
 
-func _try_dash() -> void:
-	if not controlable or not _can_dash or _dash_cooldown_left > 0.0:
+
+func _horizontal_movement(delta: float) -> void:
+	if _axis.x > 0.0:
+		velocity.x = minf(velocity.x + ACCELERATION * delta, MAX_RUN_SPEED)
+		_facing = 1.0
+	elif _axis.x < 0.0:
+		velocity.x = maxf(velocity.x - ACCELERATION * delta, -MAX_RUN_SPEED)
+		_facing = -1.0
+	else:
+		velocity.x = lerpf(velocity.x, 0.0, 1.0 - pow(0.6, delta * 60.0))
+
+
+func _update_wall() -> void:
+	_wall_sliding = false
+	if _is_dashing or _can_jump:
+		_is_grabbing = false
 		return
 
-	_apply_dash()
+	if _wall_in_front():
+		_wall_sliding = true
+		if controlable and Input.is_action_pressed("grab"):
+			_is_grabbing = true
+			if _axis.y != 0.0:
+				velocity.y = _axis.y * CLIMB_SPEED
+			else:
+				velocity.y = 0.0
+		else:
+			_is_grabbing = false
+			velocity.y *= WALL_SLIDE_FACTOR
+	else:
+		_is_grabbing = false
 
-	
 
-func handle_gravity(delta):
-	_dash_cooldown_left = maxf(_dash_cooldown_left - delta, 0.0)
+func _physics_process(delta: float) -> void:
+	_read_axis()
 
-	if not controlable:
-		_dashing = false
+	if _wall_jump_lock > 0.0:
+		_wall_jump_lock = maxf(_wall_jump_lock - delta, 0.0)
 
-	if controlable and Input.is_action_just_pressed("dash"):
-		_try_dash()
+	if not _is_dashing and velocity.y <= MAX_FALL_SPEED:
+		velocity.y = minf(velocity.y + GRAVITY * delta, MAX_FALL_SPEED)
 
-	if _dashing:
+	if controlable and Input.is_action_just_pressed("dash") and not _has_dashed:
+		_start_dash()
+
+	if _is_dashing:
 		_dash_time -= delta
 		if _dash_time <= 0.0:
-			_dashing = false
-			velocity *= dash_end_speed
-		move_and_slide()
-		if is_on_floor():
-			_can_dash = true
-			_jumping = false
-		return
+			_is_dashing = false
 
-	# Coyote time and jump buffering, measured frames after leaving/landing.
-	if is_on_floor() and not _jumping:
-		_can_dash = true
-		_coyote = coyote_time
+	if is_on_floor():
+		_can_jump = true
+		_coyote_timer = 0.0
+		_has_dashed = false
 	else:
-		_coyote = maxf(_coyote - delta, 0.0)
+		_coyote_timer += delta
+		if _can_jump and _coyote_timer > COYOTE_TIME:
+			_can_jump = false
+
+	_update_wall()
+
+	if _wall_jump_lock <= 0.0 and not _is_dashing and not _is_grabbing:
+		_horizontal_movement(delta)
+	elif _is_grabbing:
+		velocity.x = 0.0
 
 	if controlable and Input.is_action_just_pressed("jump"):
-		_jump_buffer = jump_buffer_time
-	else:
-		_jump_buffer = maxf(_jump_buffer - delta, 0.0)
+		if _can_jump:
+			_jump()
+		elif _wall_in_front():
+			_wall_jump()
+		else:
+			_jump_buffer_timer = JUMP_BUFFER_TIME
 
-	if controlable and _jump_buffer > 0.0 and _coyote > 0.0:
-		velocity.y = jump_speed
-		_jump_buffer = 0.0
-		_coyote = 0.0
-		_jumping = true
+	if _jump_buffer_timer > 0.0:
+		if is_on_floor():
+			_jump()
+			_jump_buffer_timer = 0.0
+		else:
+			_jump_buffer_timer -= delta
 
-	# Variable jump height: releasing early cuts the ascent.
-	if controlable and _jumping and Input.is_action_just_released("jump") and velocity.y < 0.0:
-		velocity.y *= jump_cut
-		_jumping = false
+	if controlable and Input.is_action_just_released("jump") and velocity.y < -MIN_JUMP_SPEED:
+		velocity.y = -MIN_JUMP_SPEED
 
-	var gravity_scale := fall_gravity_multiplier if velocity.y > 0.0 else 1.0
-	velocity.y = minf(velocity.y + gravity * gravity_scale * delta, max_fall_speed)
-	get_input()
 	move_and_slide()
+	handle_movement()
 
-	if is_on_floor() and velocity.y >= 0.0:
-		_jumping = false
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if _camera:
 		_sprite.position = _sprite_base + _camera.offset
 
-func handle_movement():
-	if velocity.x != 0:
-		$AnimatedSprite2D.flip_h = velocity.x > 0
-		if velocity.y == 0:
+
+func handle_movement() -> void:
+	if velocity.x != 0.0:
+		$AnimatedSprite2D.flip_h = velocity.x > 0.0
+		if velocity.y == 0.0:
 			$AnimatedSprite2D.animation = "walk"
 		else:
 			$AnimatedSprite2D.stop()
 		$AnimatedSprite2D.play()
-	elif velocity.y != 0:
+	elif velocity.y != 0.0:
 		$AnimatedSprite2D.animation = "up"
 		$AnimatedSprite2D.play()
 	else:
 		$AnimatedSprite2D.stop()
 
-func _physics_process(delta):
-	# happens at a fixed rate, 60 times per second by default. This is independent of your 
-	# game's actual framerate, and keeps physics running smoothly. You should use it for anything
-	# that involves the physics engine, like moving a body that collides with the environment.
-	#
-	handle_gravity(delta)
-	handle_movement()
 
-
-
-func play_animation(animation_name):
+func play_animation(animation_name: String) -> void:
 	if animation_name == "walk_left":
 		$AnimatedSprite2D.flip_h = true
 		$AnimatedSprite2D.animation = "walk"
@@ -189,14 +241,10 @@ func play_animation(animation_name):
 		$AnimatedSprite2D.play()
 
 
-func start(pos):
+func start(pos: Vector2) -> void:
 	position = pos
 	show()
-	#$CollisionShape2D.disabled = false
 
 
-func _on_body_entered(body: Node2D) -> void:
+func _on_body_entered(_body: Node2D) -> void:
 	return
-	#hide()
-	#hit.emit()
-	#$CollisionShape2D.set_deferred("disabled", true)

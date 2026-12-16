@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bqhwc38px6it3" path="res://art/tiles/Normal/TX Tileset Ground Stone.png" id="2_llt76"]
 [ext_resource type="PackedScene" uid="uid://cmhg4y0w2yyiw" path="res://src/objects/final_marker.tscn" id="4_00on8"]
 [ext_resource type="Script" uid="uid://cekuun21ika3v" path="res://addons/lit/nodes/lit_tile_map_layer.gd" id="4_8au8o"]
-[ext_resource type="Texture2D" uid="uid://6evvvnhnemx6" path="res://art/tiles/Normal/TX Village Props Autumn.png" id="7_8au8o"]
+[ext_resource type="Texture2D" uid="uid://6evvvnhnemx6" path="res://art/tiles/Normal/ObjectsAutumn.png" id="7_8au8o"]
 [ext_resource type="Script" uid="uid://7156lwdhmrod" path="res://addons/lit/nodes/lit_directional_light_2d.gd" id="14_00on8"]
 [ext_resource type="Texture2D" uid="uid://njt84jg0xrn5" path="res://art/objects/BrickHouse-4x.png" id="17_brick"]
 [ext_resource type="Script" uid="uid://dtbtq2iowg33y" path="res://addons/lit/nodes/lit_canvas_modulate.gd" id="18_ssmdx"]

@@ -1,21 +1,17 @@
-[gd_scene format=4 uid="uid://c23mruoccvsei"]
+[gd_scene format=4 uid="uid://cgymchgbl02ll"]
 
 [ext_resource type="Script" uid="uid://bp5phxc7l0oxu" path="res://src/levels/level_template.gd" id="1_01hdc"]
 [ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="2_ghvps"]
-[ext_resource type="Texture2D" uid="uid://c2hcqqtn3c0mm" path="res://art/tiles/Normal/TX Tileset Ground.png" id="2_llt76"]
+[ext_resource type="Texture2D" uid="uid://bqhwc38px6it3" path="res://art/tiles/Normal/TX Tileset Ground Stone.png" id="2_llt76"]
 [ext_resource type="PackedScene" uid="uid://cmhg4y0w2yyiw" path="res://src/objects/final_marker.tscn" id="4_00on8"]
 [ext_resource type="Script" uid="uid://cekuun21ika3v" path="res://addons/lit/nodes/lit_tile_map_layer.gd" id="4_8au8o"]
 [ext_resource type="PackedScene" uid="uid://dop5dkvtdupyu" path="res://src/effects/breeze_effect.tscn" id="5_pukvv"]
-[ext_resource type="Texture2D" uid="uid://6evvvnhnemx6" path="res://art/tiles/Normal/TX Village Props Autumn.png" id="7_8au8o"]
-[ext_resource type="PackedScene" uid="uid://kmcu3uy41bm3" path="res://src/background/parallax_scrolling_scene.tscn" id="8_fsqgv"]
-[ext_resource type="Script" uid="uid://numoyhkkcqov" path="res://src/background/parallax_theme.gd" id="10_hy4q3"]
+[ext_resource type="Texture2D" uid="uid://6evvvnhnemx6" path="res://art/tiles/Normal/ObjectsAutumn.png" id="7_8au8o"]
 [ext_resource type="Script" uid="uid://7156lwdhmrod" path="res://addons/lit/nodes/lit_directional_light_2d.gd" id="14_00on8"]
-[ext_resource type="Texture2D" uid="uid://eejn8dq1yn5v" path="res://art/review_candidates/dark_tilesets/gothicvania_cemetery/graveyard.png" id="15_wxkrf"]
 [ext_resource type="Texture2D" uid="uid://njt84jg0xrn5" path="res://art/objects/BrickHouse-4x.png" id="17_brick"]
 [ext_resource type="Script" uid="uid://dtbtq2iowg33y" path="res://addons/lit/nodes/lit_canvas_modulate.gd" id="18_ssmdx"]
 [ext_resource type="Texture2D" uid="uid://drnd5bq6ngldp" path="res://art/objects/BrickHouse_windows_mask.png" id="20_windowmask"]
-[ext_resource type="Texture2D" uid="uid://44tfeg8j2vxh" path="res://art/tiles/Dark/background_cemetery_moon.png" id="40_moon"]
-[ext_resource type="Texture2D" uid="uid://c7e15aqixb4q1" path="res://art/tiles/Dark/landscape_cemetery_graveyard.png" id="43_grave"]
+[ext_resource type="Texture2D" uid="uid://dbd0n6570xmsn" path="res://art/tiles/Dark/background_fort.png" id="41_fort"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fsqgv"]
 shader = ExtResource("2_ghvps")
@@ -1699,16 +1695,24 @@ occlusion_layer_0/sdf_collision = true
 sources/0 = SubResource("TileSetAtlasSource_dwdbi")
 sources/1 = SubResource("TileSetAtlasSource_brick")
 
-[sub_resource type="Resource" id="Resource_24nlj"]
-script = ExtResource("10_hy4q3")
-background = ExtResource("40_moon")
-landscape = ExtResource("43_grave")
-landscape_middle = ExtResource("15_wxkrf")
-metadata/_custom_type_script = "uid://numoyhkkcqov"
-
-[node name="Level1" type="Node" unique_id=347871246]
+[node name="Level2" type="Node" unique_id=347871246]
 script = ExtResource("1_01hdc")
-level_title = "Dark forest"
+level_title = "The ruins"
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1195560]
+layer = -10
+
+[node name="Backdrop" type="TextureRect" parent="Background" unique_id=417816134]
+modulate = Color(0.78, 0.88, 0.78, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("41_fort")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Terrain" type="TileMapLayer" parent="." unique_id=242842557]
 z_index = 1
@@ -1730,7 +1734,7 @@ green_amount = 5
 orange_amount = 40
 
 [node name="Vegetation" type="TileMapLayer" parent="." unique_id=298699233]
-modulate = Color(0.55, 0.65, 0.5, 1)
+modulate = Color(0.6, 0.6, 0.55, 1)
 material = SubResource("ShaderMaterial_pukvv")
 tile_map_data = PackedByteArray("AAAFACcAAAAWACQAAAASACcAAAAWACQAAAAbACUAAAAWACQAAAAkACUAAAAWACQAAAAoAB8AAAA0ABwAAAA=")
 tile_set = SubResource("TileSet_ipm0e")
@@ -1754,8 +1758,8 @@ position = Vector2(100, 600)
 position = Vector2(736, 128)
 script = ExtResource("14_00on8")
 lit_version = "1.1.8"
-color = Color(0.55, 0.68, 0.9, 1)
-energy = 0.35
+color = Color(0.6, 0.65, 0.85, 1)
+energy = 0.4
 shadow_enabled = true
 shadow_hardness = 0.3
 metadata/_custom_type_script = "uid://7156lwdhmrod"
@@ -1764,10 +1768,7 @@ metadata/_custom_type_script = "uid://7156lwdhmrod"
 position = Vector2(32, 32)
 script = ExtResource("18_ssmdx")
 lit_version = "1.1.8"
-color = Color(0.28, 0.38, 0.34, 1)
+color = Color(0.3, 0.33, 0.42, 1)
 metadata/_custom_type_script = "uid://dtbtq2iowg33y"
-
-[node name="Background" parent="." unique_id=272629808 instance=ExtResource("8_fsqgv")]
-theme = SubResource("Resource_24nlj")
 
 [connection signal="marker_reached" from="FinalMarker" to="." method="_on_final_marker_reached"]
