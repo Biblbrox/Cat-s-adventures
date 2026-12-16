@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://cu37vud6qmlsx"]
+
+[ext_resource type="Script" uid="uid://bw4tjalqkst3m" path="res://src/levels/Area1 (Home)/house/house.gd" id="1_house"]
+[ext_resource type="Texture2D" uid="uid://ye32twnutsov" path="res://art/objects/house/house_room_bg.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://cnip0352y6lid" path="res://art/objects/house/bed.png" id="3_bed"]
+[ext_resource type="Texture2D" uid="uid://ekkgym47m40x" path="res://art/objects/house/sofa.png" id="4_sofa"]
+[ext_resource type="Texture2D" uid="uid://dswvyvuc3crpq" path="res://art/objects/house/chair.png" id="5_chair"]
+[ext_resource type="Texture2D" uid="uid://dr10k0csdsfph" path="res://art/objects/house/table_left.png" id="6_tl"]
+[ext_resource type="Texture2D" uid="uid://cprjstlglk0m8" path="res://art/objects/house/table_mid.png" id="7_tm"]
+[ext_resource type="Texture2D" uid="uid://dbt7ft23ycm2p" path="res://art/objects/house/table_right.png" id="8_tr"]
+[ext_resource type="Texture2D" uid="uid://b6i5yu057c0ff" path="res://art/objects/house/shelf.png" id="9_shelf"]
+[ext_resource type="Texture2D" uid="uid://byguu8s2ny2km" path="res://art/objects/house/plant.png" id="10_plant"]
+[ext_resource type="Texture2D" uid="uid://dst7052206nue" path="res://art/objects/house/lamp.png" id="11_lamp"]
+[ext_resource type="PackedScene" uid="uid://b1kone4osfedl" path="res://src/world/portal.tscn" id="12_portal"]
+[ext_resource type="Script" uid="uid://dtbtq2iowg33y" path="res://addons/lit/nodes/lit_canvas_modulate.gd" id="13_lit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(640, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(32, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceiling"]
+size = Vector2(640, 16)
+
+[node name="House" type="Node" unique_id=2134129486]
+script = ExtResource("1_house")
+level_title = "Home"
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1917193221]
+z_index = -10
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="Bed" type="Sprite2D" parent="." unique_id=1495060931]
+position = Vector2(40, 268)
+scale = Vector2(2, 2)
+texture = ExtResource("3_bed")
+centered = false
+
+[node name="Sofa" type="Sprite2D" parent="." unique_id=1030805]
+position = Vector2(120, 268)
+scale = Vector2(2, 2)
+texture = ExtResource("4_sofa")
+centered = false
+
+[node name="ChairLeft" type="Sprite2D" parent="." unique_id=1317169257]
+position = Vector2(356, 268)
+scale = Vector2(2, 2)
+texture = ExtResource("5_chair")
+centered = false
+
+[node name="ChairRight" type="Sprite2D" parent="." unique_id=1548066460]
+position = Vector2(436, 268)
+scale = Vector2(2, 2)
+texture = ExtResource("5_chair")
+centered = false
+
+[node name="TableLeft" type="Sprite2D" parent="." unique_id=688643371]
+position = Vector2(380, 284)
+scale = Vector2(2, 2)
+texture = ExtResource("6_tl")
+centered = false
+
+[node name="TableMid" type="Sprite2D" parent="." unique_id=679887984]
+position = Vector2(396, 284)
+scale = Vector2(2, 2)
+texture = ExtResource("7_tm")
+centered = false
+
+[node name="TableRight" type="Sprite2D" parent="." unique_id=1812259775]
+position = Vector2(412, 284)
+scale = Vector2(2, 2)
+texture = ExtResource("8_tr")
+centered = false
+
+[node name="Shelf" type="Sprite2D" parent="." unique_id=781444539]
+position = Vector2(536, 252)
+scale = Vector2(2, 2)
+texture = ExtResource("9_shelf")
+centered = false
+
+[node name="Plant" type="Sprite2D" parent="." unique_id=11374204]
+position = Vector2(100, 284)
+scale = Vector2(2, 2)
+texture = ExtResource("10_plant")
+centered = false
+
+[node name="Lamp" type="Sprite2D" parent="." unique_id=1963768610]
+position = Vector2(588, 252)
+scale = Vector2(2, 2)
+texture = ExtResource("11_lamp")
+centered = false
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1401501671]
+
+[node name="Floor" type="CollisionShape2D" parent="Walls" unique_id=1726096471]
+position = Vector2(320, 316)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Left" type="CollisionShape2D" parent="Walls" unique_id=234031196]
+position = Vector2(16, 180)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Right" type="CollisionShape2D" parent="Walls" unique_id=1554023634]
+position = Vector2(624, 180)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Walls" unique_id=230094981]
+position = Vector2(320, 8)
+shape = SubResource("RectangleShape2D_ceiling")
+
+[node name="Spawn_FromHouse" type="Marker2D" parent="." unique_id=223468874]
+position = Vector2(320, 296)
+
+[node name="ExitPortal" parent="." unique_id=1256454377 instance=ExtResource("12_portal")]
+position = Vector2(320, 272)
+use_return_stack = true
+prompt_text = "Press Space to Leave"
+
+[node name="LitCanvasModulate" type="Node2D" parent="." unique_id=1422223751]
+position = Vector2(32, 32)
+script = ExtResource("13_lit")
+lit_version = "1.1.8"
+color = Color(1, 0.9, 0.72, 1)

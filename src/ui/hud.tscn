@@ -1,9 +1,6 @@
-[gd_scene format=3 uid="uid://b0wfomenjjq56"]
-
-[ext_resource type="Script" uid="uid://cjf0rwijqpbje" path="res://src/ui/hud.gd" id="1_m8dmh"]
+[gd_scene format=3 uid="uid://dnfnb2anf1fxt"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1828456800]
-script = ExtResource("1_m8dmh")
 
 [node name="Message" type="Label" parent="." unique_id=816351599]
 anchors_preset = 8
