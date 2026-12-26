@@ -2,16 +2,16 @@
 
 [ext_resource type="Script" uid="uid://bp5phxc7l0oxu" path="res://src/levels/level_template.gd" id="1_01hdc"]
 [ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="2_ghvps"]
-[ext_resource type="Texture2D" uid="uid://bqhwc38px6it3" path="res://art/tiles/Normal/TX Tileset Ground Stone.png" id="2_llt76"]
+[ext_resource type="Texture2D" uid="uid://bqhwc38px6it3" path="res://art/Tiles/Area2/TerrainStone.png" id="2_llt76"]
 [ext_resource type="PackedScene" uid="uid://cmhg4y0w2yyiw" path="res://src/objects/final_marker.tscn" id="4_00on8"]
 [ext_resource type="Script" uid="uid://cekuun21ika3v" path="res://addons/lit/nodes/lit_tile_map_layer.gd" id="4_8au8o"]
 [ext_resource type="PackedScene" uid="uid://dop5dkvtdupyu" path="res://src/effects/breeze_effect.tscn" id="5_pukvv"]
-[ext_resource type="Texture2D" uid="uid://6evvvnhnemx6" path="res://art/tiles/Normal/ObjectsAutumn.png" id="7_8au8o"]
+[ext_resource type="Texture2D" uid="uid://6evvvnhnemx6" path="res://art/Tiles/Area1/ObjectsAutumn.png" id="7_8au8o"]
 [ext_resource type="Script" uid="uid://7156lwdhmrod" path="res://addons/lit/nodes/lit_directional_light_2d.gd" id="14_00on8"]
 [ext_resource type="Texture2D" uid="uid://njt84jg0xrn5" path="res://art/objects/BrickHouse-4x.png" id="17_brick"]
 [ext_resource type="Script" uid="uid://dtbtq2iowg33y" path="res://addons/lit/nodes/lit_canvas_modulate.gd" id="18_ssmdx"]
 [ext_resource type="Texture2D" uid="uid://drnd5bq6ngldp" path="res://art/objects/BrickHouse_windows_mask.png" id="20_windowmask"]
-[ext_resource type="Texture2D" uid="uid://dbd0n6570xmsn" path="res://art/tiles/Dark/background_fort.png" id="41_fort"]
+[ext_resource type="Texture2D" uid="uid://dbd0n6570xmsn" path="res://art/Backgrounds/Area2/background_fort.png" id="41_fort"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fsqgv"]
 shader = ExtResource("2_ghvps")

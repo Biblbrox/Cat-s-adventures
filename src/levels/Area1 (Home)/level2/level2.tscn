@@ -2,20 +2,20 @@
 
 [ext_resource type="Script" uid="uid://cdgfq2f0ht6yv" path="res://src/levels/Area1 (Home)/level2/level2.gd" id="1_sgfyb"]
 [ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="2_8g7ea"]
-[ext_resource type="Texture2D" uid="uid://bcyp6k3sf6lb3" path="res://art/tiles/Normal/TerrainWinter.png" id="3_2su17"]
+[ext_resource type="Texture2D" uid="uid://bcyp6k3sf6lb3" path="res://art/Tiles/Area1/TerrainWinter.png" id="3_2su17"]
 [ext_resource type="Script" uid="uid://cekuun21ika3v" path="res://addons/lit/nodes/lit_tile_map_layer.gd" id="4_xlsr7"]
 [ext_resource type="PackedScene" uid="uid://dx1hs01yh8640" path="res://src/event_area.tscn" id="5_qjcwb"]
 [ext_resource type="PackedScene" uid="uid://cmhg4y0w2yyiw" path="res://src/objects/final_marker.tscn" id="6_vtbs5"]
 [ext_resource type="PackedScene" uid="uid://b1kone4osfedl" path="res://src/world/portal.tscn" id="7_yhpw7"]
-[ext_resource type="Texture2D" uid="uid://c4wd58ai65k8m" path="res://art/tiles/Normal/ObjectsWinter.png" id="8_35mhc"]
+[ext_resource type="Texture2D" uid="uid://c4wd58ai65k8m" path="res://art/Tiles/Area1/ObjectsWinter.png" id="8_35mhc"]
 [ext_resource type="Texture2D" uid="uid://drnd5bq6ngldp" path="res://art/objects/BrickHouse_windows_mask.png" id="9_n2ykn"]
 [ext_resource type="Texture2D" uid="uid://njt84jg0xrn5" path="res://art/objects/BrickHouse-4x.png" id="10_b64a0"]
 [ext_resource type="PackedScene" uid="uid://kmcu3uy41bm3" path="res://src/background/parallax_scrolling_scene.tscn" id="11_13v71"]
-[ext_resource type="Texture2D" uid="uid://cpvhlc4nqu35y" path="res://art/tiles/Backgrounds/Background_dark_v2.png" id="12_uciws"]
-[ext_resource type="Texture2D" uid="uid://bb73rj3de0wh8" path="res://art/tiles/Backgrounds/forest-2-far.png" id="13_cvl3p"]
-[ext_resource type="Texture2D" uid="uid://dbxrxw7jm8lav" path="res://art/tiles/Backgrounds/forest-3-middle.png" id="14_jched"]
+[ext_resource type="Texture2D" uid="uid://cpvhlc4nqu35y" path="res://art/Backgrounds/Area1/Background_dark_v2.png" id="12_uciws"]
+[ext_resource type="Texture2D" uid="uid://bb73rj3de0wh8" path="res://art/Backgrounds/Area1/forest-2-far.png" id="13_cvl3p"]
+[ext_resource type="Texture2D" uid="uid://dbxrxw7jm8lav" path="res://art/Backgrounds/Area1/forest-3-middle.png" id="14_jched"]
 [ext_resource type="Script" uid="uid://numoyhkkcqov" path="res://src/background/parallax_theme.gd" id="15_77vmq"]
-[ext_resource type="Texture2D" uid="uid://ctea4lschracu" path="res://art/tiles/Backgrounds/Clouds.png" id="16_mflrs"]
+[ext_resource type="Texture2D" uid="uid://ctea4lschracu" path="res://art/Backgrounds/Area2/Clouds.png" id="16_mflrs"]
 [ext_resource type="Script" uid="uid://7156lwdhmrod" path="res://addons/lit/nodes/lit_directional_light_2d.gd" id="17_h406t"]
 [ext_resource type="PackedScene" uid="uid://rawvq7xw87cg" path="res://src/objects/lantern.tscn" id="18_pcqjk"]
 [ext_resource type="Script" uid="uid://cpa2qb3trjq4k" path="res://addons/lit/nodes/lit_point_light_2d.gd" id="19_acs4h"]
@@ -1711,6 +1711,8 @@ background = ExtResource("12_uciws")
 weather = ExtResource("16_mflrs")
 landscape = ExtResource("13_cvl3p")
 landscape_middle = ExtResource("14_jched")
+landscape_offset = Vector2(0, -72)
+landscape_middle_offset = Vector2(0, -133)
 metadata/_custom_type_script = "uid://numoyhkkcqov"
 
 [node name="Level2" type="Node" unique_id=347871246]
@@ -1772,7 +1774,6 @@ lit_version = "1.1.8"
 self_shadow = true
 
 [node name="ParallaxScrollingScene" parent="." unique_id=272629808 instance=ExtResource("11_13v71")]
-z_index = -1
 theme = SubResource("Resource_dwdbi")
 weather_scroll = 10.0
 style = 2

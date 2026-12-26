@@ -7,7 +7,7 @@ func _ready() -> void:
 	super._ready()
 	print("Spawning mobs")
 	player = Session.spawn_character(&"cat", self, $PlayerStartPosition.global_position, true)
-	Session.spawn_character(&"dog", self, $DogStartPosition.global_position)
+	#Session.spawn_character(&"dog", self, $DogStartPosition.global_position)
 
 
 func _on_final_marker_reached() -> void:

@@ -112,7 +112,8 @@ shader_parameter/directional_horizontal_scale = 32.0
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_73b7o"]
 
-[node name="ParallaxScrollingScene" type="Node2D" unique_id=272629808]
+[node name="ParallaxScrollingScene" type="CanvasLayer" unique_id=272629808]
+layer = -1
 script = ExtResource("1_xvau7")
 
 [node name="Background" type="Parallax2D" parent="." unique_id=534883482]
